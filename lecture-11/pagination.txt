@@ -1,0 +1,13 @@
+Lecture 11 - Pagination
+
+Total records = COUNT(*) with the same search filter as the result list.
+Total pages = ceil(total records / students per page).
+Offset = (current page - 1) * students per page.
+The query reads LIMIT students-per-page rows, starting at OFFSET.
+
+The default page size is 10. The other choices are 20 and 50. The page
+number is kept within 1 and the last page. With zero records the app
+shows an empty list and hides navigation. The numbered links show up to
+five pages around the current page and preserve search, sort and size.
+
+Import sample-data.sql after schema.sql for 12 example students.

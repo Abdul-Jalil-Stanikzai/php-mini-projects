@@ -1,0 +1,20 @@
+Lecture 9 - Failure scenarios
+
+1. Submit an incomplete student form or an invalid email. The form returns
+   HTTP 422, explains the problem and keeps the submitted values.
+2. Add or edit a student using another student's email. The unique index
+   rejects the change, and DuplicateEmailException becomes a form error.
+3. Open show.php?id=abc or show.php?id=0. The page returns HTTP 400.
+4. Open show.php with a valid ID that is not in the database. The page
+   returns HTTP 404 with a short message.
+5. Open the student list while MySQL is unavailable. The site returns a
+   generic HTTP 500. The private log records the exception type, location,
+   SQLSTATE and driver code, without credentials or submitted fields.
+6. Send a Contact Us form with a bad email or an empty message. The form
+   returns HTTP 422 and explains which fields need attention.
+7. Submit a valid Contact Us form when PHP mail is unavailable. The form
+   returns HTTP 503, preserves the message and logs the mail failure.
+
+The server writes errors to php-student-errors-*.log in PHP's temporary
+directory. To test email delivery, set CONTACT_TO and CONTACT_FROM on the
+PHP server and configure your local PHP mail transport.

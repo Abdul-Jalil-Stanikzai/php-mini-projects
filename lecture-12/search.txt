@@ -1,0 +1,13 @@
+Lecture 12 - LIKE and FULLTEXT
+
+The student list uses LIKE '%term%' to find text inside a name, email
+address or department. A search for "soft" can match Software
+Engineering. The department filter narrows the matches with an exact
+department value.
+
+The article page uses MySQL's FULLTEXT index on title and body. MATCH
+and AGAINST in natural language mode find indexed words and assign a
+relevance score. Common stop words and very short words may be ignored
+according to the database settings. The results appear in score order.
+
+Import sample-data.sql to try "library" on the article search page.

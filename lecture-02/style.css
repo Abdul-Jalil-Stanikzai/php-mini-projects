@@ -1,0 +1,52 @@
+:root {
+    font: 16px/1.5 system-ui, sans-serif;
+    color: #17243a;
+    background: #f2f6f8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 960px); margin: 3rem auto; }
+main.narrow { max-width: 640px; }
+h1, h2 { line-height: 1.2; margin: 0 0 1rem; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.4rem); }
+h2 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+a { color: #0f6259; }
+a:hover { color: #14384c; }
+small, .muted { color: #4a5e71; }
+.card { padding: clamp(1rem, 4vw, 1.75rem); margin: 1rem 0; background: white; border: 1px solid #d6e2e8; border-radius: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .85rem 1rem; }
+label { display: block; font-weight: 600; }
+input, select, textarea, button { font: inherit; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+    width: 100%; margin: .25rem 0 .7rem; padding: .55rem .7rem;
+    border: 1px solid #91a5b5; border-radius: 6px; background: white; color: inherit;
+}
+textarea { resize: vertical; }
+fieldset { border: 1px solid #d6e2e8; margin: 0 0 1rem; border-radius: 6px; }
+legend { font-weight: 600; }
+.options, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.options label { font-weight: 400; }
+nav { margin: .75rem 0; }
+nav form, td form { margin: 0; }
+button, .button {
+    display: inline-block; cursor: pointer; border: 1px solid transparent; border-radius: 6px;
+    background: #0f6259; color: white; padding: .5rem .85rem; text-decoration: none;
+}
+button:hover, .button:hover { color: white; background: #0b4b44; }
+button.danger { background: #8e2635; }
+button.danger:hover { background: #6d1925; }
+:focus-visible { outline: 3px solid #168a81; outline-offset: 3px; }
+.notice { background: #e2f5ed; color: #184b39; padding: .7rem 1rem; border-radius: 6px; margin: 1rem 0; }
+.error { background: #fdecef; color: #7b2234; }
+.notice ul { margin: 0; padding-left: 1.1rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .65rem .55rem; text-align: left; border-bottom: 1px solid #dce6eb; overflow-wrap: anywhere; }
+thead { background: #eaf1f5; }
+td .actions { gap: .45rem; }
+dl { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: .55rem .75rem; }
+dt { font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+[aria-current="page"] { color: white; background: #0f6259; border-radius: 5px; padding: .2rem .55rem; }

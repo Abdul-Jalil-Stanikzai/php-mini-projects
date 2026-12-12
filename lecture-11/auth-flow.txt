@@ -1,0 +1,15 @@
+Lecture 11 - Authentication and authorization
+
+Register -> Validate form -> Hash password -> Save account with user role
+Log in   -> Look up email -> Verify password -> Renew session ID -> Dashboard
+Request  -> Check inactivity -> Check role -> Validate CSRF for POST -> Action
+Log out  -> Validate CSRF -> Clear session and renew ID -> Login page
+
+Guests can register and log in. Users can view student records. Administrators
+can also add, edit and delete records. Sessions expire after 30 idle minutes.
+Cookies are HttpOnly and SameSite=Lax, with the Secure flag on HTTPS.
+
+To test as an administrator, register an account, then run this on your local
+MySQL server with the email you registered. Log in again to load the new role.
+
+    UPDATE lecture11.users SET role = 'admin' WHERE email = 'your-email@example.com';
